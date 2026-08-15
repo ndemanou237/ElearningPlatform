@@ -22,3 +22,6 @@ class Profile(models.Model):
     ]
 
     type_profile = models.CharField(max_length=100, choices=type_user, default=etudiant)
+
+    def __str__(self):
+        return self.user.username
