@@ -7,8 +7,9 @@
         <h2>Vous etez deja enregistré</h2>
     {% endif %}    
         <form action="" method="POST">
-            {{form1_as.p}}
-            {{form2_as.p}}
+            {% csrf_token %}
+            {{form1.as_p}}
+            {{form2.as_p}}
             <input type="submit" class="btn btn-primary" value="Enregistrer">
         </form>
     </div>

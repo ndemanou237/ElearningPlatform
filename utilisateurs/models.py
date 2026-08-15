@@ -11,7 +11,7 @@ def renomer_image(instance, filename):
 class Profile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     bio = models.CharField(max_length=150, blank=True)
-    photo_image = models.ImageField(upload_to=renomer_image)
+    photo_image = models.ImageField(upload_to=renomer_image, blank=True)
 
     etudiant = 'etudiant'
     enseignant = 'enseignant'
