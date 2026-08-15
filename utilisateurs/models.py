@@ -1,3 +1,24 @@
 from django.db import models
+from django.contrib.auth.models import User
+import os
 
-# Create your models here.
+def renomer_image(instance, filename):
+    upload_to = 'images/'
+    ext = filename.split('.')[-1]
+    if instance.user.username:
+        filename = "photo_profile/{}.{}".format(instance.user.username, ext)
+        return os.path.join(upload_to, filename)
+class Profile(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    bio = models.CharField(max_length=150, blank=True)
+    photo_image = models.ImageField(upload_to=renomer_image)
+
+    etudiant = 'etudiant'
+    enseignant = 'enseignant'
+    parent = 'parent'
+
+    type_user = [
+        (etudiant, 'etudiant'), (enseignant, 'enseignant'), (parent, 'parent')
+    ]
+
+    type_profile = models.CharField(max_length=100, choices=type_user, default=etudiant)
