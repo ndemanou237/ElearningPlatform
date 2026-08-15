@@ -11,4 +11,4 @@ class UserForm(UserCreationForm):
 class ProfileForm(forms.ModelForm):
     class Meta():
         model = Profile
-        fields = ['bio', 'photo_profile', 'type_profile']        
+        fields = ['bio', 'photo_image', 'type_profile']        

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+<form action="" method="POST">
+    <label for="username">Nom d'utilisateur</label>
+    <input class="form-control" type="text" id="username" name="username">
+    <label for="password">Mot de passe</label>
+    <input class="form-control" type="password" id="password" name="password">
+    <input type="submit" value="Connectez" class="btn btn-primary">
+</form>
+{% endblock %}
