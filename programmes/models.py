@@ -15,7 +15,7 @@ class Niveau(models.Model):
         super().save(*args, **kwargs)
 
 class Matiere(models.Model):
-    matier_id = models.CharField(unique=True)
+    matiere_id = models.CharField(unique=True, max_length=50)
     nom = models.CharField(max_length=100)
     slug = models.SlugField(null=True, blank=True)
     niveau = models.ForeignKey(Niveau, on_delete=models.CASCADE, related_name='matiere')
@@ -30,7 +30,7 @@ class Matiere(models.Model):
         super().save(*args, **kwargs)
 
 class Lesson(models.Model):
-    lisson_id = models.CharField(unique=True)
+    lesson_id = models.CharField(unique=True, max_length=50)
     niveau = models.ForeignKey(Niveau, on_delete=models.CASCADE)
     creer_par = models.ForeignKey(User, on_delete=models.CASCADE)  
     matiere = models.ForeignKey(Matiere, on_delete=models.CASCADE, related_name='lesson')
