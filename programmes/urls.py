@@ -6,4 +6,5 @@ app_name = 'programmes'
 urlpatterns = [
     path('', NiveauListView.as_view(), name="niveaulist"),
     path('<slug:slug>', MatiereListView.as_view(), name="matierelist"),
+    path('<str:niveau>/<slug:slug>/', LessonListView.as_view(), name="lessonlist"),
 ]

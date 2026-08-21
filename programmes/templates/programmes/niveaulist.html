@@ -3,6 +3,6 @@
 {% block content %}
 
 {% for niveau in niveaux %}
-<a href="programmes:matierelist" slug={{ niveau.slug }}>{{ niveau.nom }}</a><br>
+<a href="{% url 'programmes:matierelist' slug=niveau.slug %}">{{ niveau.nom }}</a><br>
 {% endfor %}
 {% endblock %}
